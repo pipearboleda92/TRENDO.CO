@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trendo.co — Trend First. Sell Smart.</title>
+<meta name="description" content="Trendo.co is an AI-powered B2B marketplace connecting verified suppliers with e-commerce sellers and dropshippers through real-time trend data, profitability insights and controlled regional access.">
+
+<!-- Inline SVG favicon: rising arrow mark, matches brand logo concept -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23002855'/%3E%3Cpath d='M7 21 13 15 17 19 25 9' stroke='%23009FE3' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 9H25V15' stroke='%23009FE3' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- Scroll progress indicator -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ============================== NAVIGATION ============================== -->
+<header class="nav" id="siteNav">
+  <div class="container nav__inner">
+    <a href="#home" class="nav__brand" aria-label="Trendo.co home">
+      <img src="logo.png" alt="Trendo.co" class="nav__logo" id="navLogo">
+      <span class="nav__wordmark" id="navWordmark" hidden>Trend<span class="accent">o</span><span class="dim">.co</span></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#how-it-works" class="nav__link">How It Works</a>
+      <a href="#platform" class="nav__link">Platform</a>
+      <a href="#for-suppliers" class="nav__link">For Suppliers</a>
+      <a href="#pricing" class="nav__link">Pricing</a>
+      <a href="#faq" class="nav__link">FAQ</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="btn btn--text" id="loginBtn" type="button">Log In</button>
+      <button class="btn btn--primary btn--sm" id="navCtaBtn" type="button" data-open-modal="signup" data-plan="Free Plan" data-role="seller">Get Started Free</button>
+      <button class="nav__burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" class="icon icon--open"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg viewBox="0 0 24 24" class="icon icon--close"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" id="home">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__copy reveal">
+        <span class="eyebrow">AI-Powered B2B Marketplace</span>
+        <h1 class="hero__title">Trend First. <span class="accent-text">Sell Smart.</span></h1>
+        <p class="hero__subtitle">Trendo.co connects verified suppliers with e-commerce sellers through real-time market data, profitability insights and controlled regional access — so you always know what to sell next, and who to trust.</p>
+        <div class="hero__cta-row">
+          <button class="btn btn--primary btn--lg" data-open-modal="signup" data-plan="Free Plan" data-role="seller">
+            Start Free
+            <svg viewBox="0 0 24 24" class="icon"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <a href="#how-it-works" class="btn btn--outline btn--lg">See How It Works</a>
+        </div>
+        <ul class="hero__chips" aria-label="Platform highlights">
+          <li><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Verified suppliers only</li>
+          <li><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Regional spot protection</li>
+          <li><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>Real-time trend data</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual reveal" id="heroVisual">
+        <div class="dash-mock dash-mock--hero" id="heroDash">
+          <div class="dash-mock__topbar">
+            <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+            <span class="dash-mock__title">Discover Trends</span>
+          </div>
+          <div class="dash-mock__body dash-mock__body--single">
+            <article class="trend-card trend-card--floating">
+              <div class="trend-card__head">
+                <span class="trend-card__badge">
+                  <svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+                  Verified
+                </span>
+                <span class="trend-card__score" data-score="92">0<small>Trend Score</small></span>
+              </div>
+              <h4 class="trend-card__name">Portable LED Ring Light</h4>
+              <div class="trend-card__meta">
+                <div><span class="label">Margin</span><span class="value">38%</span></div>
+                <div><span class="label">Competition</span><span class="value value--low">Low</span></div>
+                <div><span class="label">Demand</span><span class="value value--up">+24%</span></div>
+              </div>
+              <div class="trend-card__spots">
+                <div class="spots-bar"><span data-fill="60"></span></div>
+                <span class="spots-text">2 of 5 regional spots left</span>
+              </div>
+            </article>
+            <div class="floating-badge floating-badge--chat">
+              <svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Secure in-platform chat
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== TWO-SIDED VALUE PROP ============================== -->
+  <section class="segments" id="segments">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow eyebrow--dark">Built For Both Sides Of E-Commerce</span>
+        <h2>One platform. Two ways to win.</h2>
+      </div>
+
+      <div class="segments__grid">
+        <div class="segment-card reveal">
+          <div class="segment-card__icon">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+          </div>
+          <h3>For Sellers &amp; Dropshippers</h3>
+          <p class="segment-card__lead">Find winning products before everyone else.</p>
+          <ul class="check-list">
+            <li>Discover trending, profitable products backed by real market data</li>
+            <li>Access verified suppliers — no guesswork, no scams</li>
+            <li>See margin, competition and demand before you commit</li>
+            <li>Keep your regional spot by hitting clear performance targets</li>
+          </ul>
+          <button class="btn btn--outline" data-open-modal="signup" data-plan="Free Plan" data-role="seller">Explore Products</button>
+        </div>
+
+        <div class="segment-card segment-card--dark reveal" id="for-suppliers">
+          <div class="segment-card__icon">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>For Suppliers &amp; Brands</h3>
+          <p class="segment-card__lead">Reach qualified sellers, on your terms.</p>
+          <ul class="check-list">
+            <li>List products for vetted e-commerce sellers and dropshippers</li>
+            <li>Control how many sellers can access each product, per region</li>
+            <li>Set the performance bar — underperforming spots return to you</li>
+            <li>Grow revenue through subscriptions, commissions and premium placement</li>
+          </ul>
+          <button class="btn btn--primary" data-open-modal="signup" data-plan="Free Plan" data-role="supplier">Become a Verified Supplier</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== HOW IT WORKS ============================== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow eyebrow--dark">How It Works</span>
+        <h2>From market trend to profitable sale.</h2>
+        <p class="section-lead">A simple, transparent flow — designed so any user understands it without instructions.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__num">01</span>
+          <div class="step__icon"><svg viewBox="0 0 24 24" class="icon"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div>
+          <h3>Discover</h3>
+          <p>Browse AI-ranked trending products with a live Trend Score, estimated margin and demand data.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">02</span>
+          <div class="step__icon"><svg viewBox="0 0 24 24" class="icon"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Connect</h3>
+          <p>Get matched with verified suppliers and message them directly and securely, inside the platform.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">03</span>
+          <div class="step__icon"><svg viewBox="0 0 24 24" class="icon"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <h3>Claim Your Spot</h3>
+          <p>Reserve one of a limited number of regional seller spots before it's gone.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">04</span>
+          <div class="step__icon"><svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+          <h3>Sell &amp; Grow</h3>
+          <p>Hit your performance target to keep your spot, track results in real time, and scale.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================== PLATFORM FEATURES ============================== -->
+  <section class="features" id="platform">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow eyebrow--dark">Platform</span>
+        <h2>Everything you need to source smarter.</h2>
+      </div>
+
+      <div class="features__grid">
+        <div class="feature-card reveal">
+          <div class="feature-card__icon"><svg viewBox="0 0 24 24" class="icon"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div>
+          <h3>Trend Score &amp; Market Insights</h3>
+          <p>Every product is ranked by a live Trend Score built from real-time demand, competition and margin data.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-card__icon"><svg viewBox="0 0 24 24" class="icon"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Verified Supplier Network</h3>
+          <p>Every supplier is vetted before listing, so you source from partners you can actually trust.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-card__icon"><svg viewBox="0 0 24 24" class="icon"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <h3>Regional Spot Control</h3>
+          <p>Suppliers cap seller spots per region and product, preventing saturation and protecting margins.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-card__icon"><svg viewBox="0 0 24 24" class="icon"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <h3>Secure In-App Messaging</h3>
+          <p>Negotiate and ask questions through a built-in chat. Contact details stay private, always.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-card__icon"><svg viewBox="0 0 24 24" class="icon"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg></div>
+          <h3>Real-Time Analytics</h3>
+          <p>Track orders, margins and store performance from a single, clear analytics dashboard.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-card__icon"><svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+          <h3>Transparent Performance Targets</h3>
+          <p>Clear sales targets keep spots active and fair — for sellers and suppliers alike.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== DASHBOARD SHOWCASE ============================== -->
+  <section class="showcase">
+    <div class="container">
+      <div class="showcase__grid">
+        <div class="showcase__copy reveal">
+          <span class="eyebrow">See It In Action</span>
+          <h2>Every product, fully transparent — before you commit.</h2>
+          <p class="section-lead">No more guessing. Each trending product shows its Trend Score, margin, competition, demand, supplier verification and remaining regional spots at a glance.</p>
+          <ul class="check-list">
+            <li>Live Trend Score for every product</li>
+            <li>Estimated margin and demand trajectory</li>
+            <li>Verified supplier badge on every listing</li>
+            <li>Real-time regional spot availability</li>
+          </ul>
+          <button class="btn btn--primary" data-open-modal="signup" data-plan="Free Plan" data-role="seller">View Full Dashboard</button>
+        </div>
+
+        <div class="showcase__visual reveal">
+          <div class="dash-mock dash-mock--full" id="fullDash">
+            <div class="dash-mock__topbar">
+              <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+              <span class="dash-mock__title">Trendo.co — Discover Trends</span>
+            </div>
+            <div class="dash-mock__body">
+              <aside class="dash-mock__side">
+                <span class="dash-mock__side-item is-active"><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>Discover</span>
+                <span class="dash-mock__side-item"><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>Products</span>
+                <span class="dash-mock__side-item"><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Suppliers</span>
+                <span class="dash-mock__side-item"><svg viewBox="0 0 24 24" class="icon icon--sm"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>Analytics</span>
+                <span class="dash-mock__side-item"><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Messages</span>
+              </aside>
+
+              <div class="dash-mock__main" id="trendGrid">
+                <!-- Trend cards injected by script.js from productData, with static fallback below -->
+                <article class="trend-card" data-product="ring-light" tabindex="0">
+                  <div class="trend-card__head">
+                    <span class="trend-card__badge"><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Verified</span>
+                    <span class="trend-card__score" data-score="92">0<small>Trend Score</small></span>
+                  </div>
+                  <h4 class="trend-card__name">Portable LED Ring Light</h4>
+                  <div class="trend-card__meta">
+                    <div><span class="label">Margin</span><span class="value">38%</span></div>
+                    <div><span class="label">Competition</span><span class="value value--low">Low</span></div>
+                    <div><span class="label">Demand</span><span class="value value--up">+24%</span></div>
+                  </div>
+                  <div class="trend-card__spots">
+                    <div class="spots-bar"><span data-fill="60"></span></div>
+                    <span class="spots-text">2 of 5 regional spots left</span>
+                  </div>
+                  <button class="btn btn--ghost btn--sm trend-card__cta" data-open-product="ring-light" type="button">View Details</button>
+                </article>
+
+                <article class="trend-card" data-product="posture-corrector" tabindex="0">
+                  <div class="trend-card__head">
+                    <span class="trend-card__badge"><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Verified</span>
+                    <span class="trend-card__score" data-score="87">0<small>Trend Score</small></span>
+                  </div>
+                  <h4 class="trend-card__name">Smart Posture Corrector</h4>
+                  <div class="trend-card__meta">
+                    <div><span class="label">Margin</span><span class="value">42%</span></div>
+                    <div><span class="label">Competition</span><span class="value value--med">Medium</span></div>
+                    <div><span class="label">Demand</span><span class="value value--up">+18%</span></div>
+                  </div>
+                  <div class="trend-card__spots">
+                    <div class="spots-bar"><span data-fill="66"></span></div>
+                    <span class="spots-text">4 of 6 regional spots left</span>
+                  </div>
+                  <button class="btn btn--ghost btn--sm trend-card__cta" data-open-product="posture-corrector" type="button">View Details</button>
+                </article>
+
+                <article class="trend-card" data-product="cable-organizer" tabindex="0">
+                  <div class="trend-card__head">
+                    <span class="trend-card__badge"><svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Verified</span>
+                    <span class="trend-card__score" data-score="78">0<small>Trend Score</small></span>
+                  </div>
+                  <h4 class="trend-card__name">Magnetic Cable Organizer Kit</h4>
+                  <div class="trend-card__meta">
+                    <div><span class="label">Margin</span><span class="value">33%</span></div>
+                    <div><span class="label">Competition</span><span class="value value--high">High</span></div>
+                    <div><span class="label">Demand</span><span class="value value--up">+9%</span></div>
+                  </div>
+                  <div class="trend-card__spots">
+                    <div class="spots-bar"><span data-fill="25"></span></div>
+                    <span class="spots-text">1 of 4 regional spots left</span>
+                  </div>
+                  <button class="btn btn--ghost btn--sm trend-card__cta" data-open-product="cable-organizer" type="button">View Details</button>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PRICING ============================== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow eyebrow--dark">Pricing</span>
+        <h2>A plan for wherever you're growing from.</h2>
+        <p class="section-lead">Start free. Upgrade for earlier access, deeper data and premium placement.</p>
+      </div>
+
+      <div class="pricing__toggle reveal" role="tablist" aria-label="Pricing audience">
+        <button class="pricing__toggle-btn is-active" id="toggleSellers" role="tab" aria-selected="true" type="button">For Sellers</button>
+        <button class="pricing__toggle-btn" id="toggleSuppliers" role="tab" aria-selected="false" type="button">For Suppliers</button>
+      </div>
+
+      <div class="pricing__grid" id="sellerPricing">
+        <div class="price-card reveal">
+          <h3>Free</h3>
+          <p class="price-card__price">$0<span>/mo</span></p>
+          <p class="price-card__desc">Limited access to trends and products.</p>
+          <ul class="check-list check-list--sm">
+            <li>Browse top trending products</li>
+            <li>Basic supplier directory</li>
+            <li>1 active regional spot</li>
+          </ul>
+          <button class="btn btn--outline" data-open-modal="signup" data-plan="Free Plan" data-role="seller">Get Started</button>
+        </div>
+        <div class="price-card reveal">
+          <h3>Starter</h3>
+          <p class="price-card__price">$29<span>/mo</span></p>
+          <p class="price-card__desc">Full trend dashboard and standard supplier access.</p>
+          <ul class="check-list check-list--sm">
+            <li>Full Trend Score &amp; market dashboard</li>
+            <li>Standard supplier messaging</li>
+            <li>Monthly market reports</li>
+          </ul>
+          <button class="btn btn--outline" data-open-modal="signup" data-plan="Starter — $29/mo" data-role="seller">Get Started</button>
+        </div>
+        <div class="price-card price-card--highlight reveal">
+          <span class="price-card__tag">Most Popular</span>
+          <h3>Pro</h3>
+          <p class="price-card__price">$69<span>/mo</span></p>
+          <p class="price-card__desc">Early access and advanced profitability data.</p>
+          <ul class="check-list check-list--sm">
+            <li>Early access to new trending products</li>
+            <li>Advanced profitability &amp; competition data</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn btn--primary" data-open-modal="signup" data-plan="Pro — $69/mo" data-role="seller">Get Started</button>
+        </div>
+        <div class="price-card reveal">
+          <h3>Elite</h3>
+          <p class="price-card__price">$129<span>/mo</span></p>
+          <p class="price-card__desc">Extended regional access and priority placement alerts.</p>
+          <ul class="check-list check-list--sm">
+            <li>Everything in Pro</li>
+            <li>Premium placement alerts</li>
+            <li>Extended multi-region access</li>
+          </ul>
+          <button class="btn btn--outline" data-open-modal="signup" data-plan="Elite — $129/mo" data-role="seller">Get Started</button>
+        </div>
+        <div class="price-card reveal">
+          <h3>Enterprise</h3>
+          <p class="price-card__price">Custom</p>
+          <p class="price-card__desc">For large e-commerce companies and brands.</p>
+          <ul class="check-list check-list--sm">
+            <li>Advanced market intelligence &amp; API access</li>
+            <li>Multiple user accounts</li>
+            <li>Dedicated support</li>
+          </ul>
+          <button class="btn btn--outline" data-open-modal="signup" data-plan="Enterprise — Custom" data-role="seller">Talk to Sales</button>
+        </div>
+      </div>
+
+      <div class="pricing__grid pricing__grid--suppliers" id="supplierPricing" hidden>
+        <div class="price-card reveal">
+          <h3>Free</h3>
+          <p class="price-card__price">$0<span>/mo</span></p>
+          <p class="price-card__desc">List products with limited visibility.</p>
+          <ul class="check-list check-list--sm">
+            <li>Basic supplier profile</li>
+            <li>Limited product listings</li>
+            <li>Standard visibility</li>
+          </ul>
+          <button class="btn btn--outline" data-open-modal="signup" data-plan="Free Plan" data-role="supplier">Get Started</button>
+        </div>
+        <div class="price-card price-card--highlight reveal">
+          <span class="price-card__tag">Recommended</span>
+          <h3>Premium</h3>
+          <p class="price-card__price">$99<span>/mo</span></p>
+          <p class="price-card__desc">Full visibility and access to qualified sellers.</p>
+          <ul class="check-list check-list--sm">
+            <li>Verified Supplier badge</li>
+            <li>Full visibility to qualified sellers</li>
+            <li>Standard placement</li>
+          </ul>
+          <button class="btn btn--primary" data-open-modal="signup" data-plan="Premium — $99/mo" data-role="supplier">Get Started</button>
+        </div>
+        <div class="price-card reveal">
+          <h3>Exclusive Partner</h3>
+          <p class="price-card__price">$299<span>/mo</span></p>
+          <p class="price-card__desc">Premium placement and priority matching.</p>
+          <ul class="check-list check-list--sm">
+            <li>Premium product placement</li>
+            <li>Priority seller matching</li>
+            <li>Dedicated account support</li>
+          </ul>
+          <button class="btn btn--outline" data-open-modal="signup" data-plan="Exclusive Partner — $299/mo" data-role="supplier">Get Started</button>
+        </div>
+      </div>
+      <p class="pricing__footnote" id="pricingFootnote" hidden>Plus a 3–5% commission on successful sales across all supplier plans.</p>
+    </div>
+  </section>
+
+  <!-- ============================== TRUST ============================== -->
+  <section class="trust">
+    <div class="container trust__grid">
+      <div class="trust-item reveal">
+        <svg viewBox="0 0 24 24" class="icon icon--lg"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Verified Suppliers Only</h3>
+        <p>Every supplier is reviewed before listing, so you never source blind.</p>
+      </div>
+      <div class="trust-item reveal">
+        <svg viewBox="0 0 24 24" class="icon icon--lg"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <h3>Private By Design</h3>
+        <p>Supplier contact details stay hidden. All communication happens on Trendo.co.</p>
+      </div>
+      <div class="trust-item reveal">
+        <svg viewBox="0 0 24 24" class="icon icon--lg"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+        <h3>Data-Driven Decisions</h3>
+        <p>Every recommendation is backed by real-time trend and profitability data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FAQ ============================== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow eyebrow--dark">FAQ</span>
+        <h2>Questions, answered.</h2>
+      </div>
+
+      <div class="accordion" id="accordion">
+        <div class="accordion__item reveal">
+          <button class="accordion__trigger" type="button" aria-expanded="false">
+            What is Trendo.co?
+            <svg viewBox="0 0 24 24" class="icon icon--chevron"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion__panel">
+            <p>Trendo.co is a B2B marketplace that connects verified suppliers with e-commerce sellers and dropshippers, using AI-powered trend data and controlled regional access to help both sides make smarter sourcing decisions.</p>
+          </div>
+        </div>
+        <div class="accordion__item reveal">
+          <button class="accordion__trigger" type="button" aria-expanded="false">
+            How does the regional spot system work?
+            <svg viewBox="0 0 24 24" class="icon icon--chevron"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion__panel">
+            <p>Suppliers set a limited number of seller spots per product and region — for example, five sellers per product. Each seller must hit a minimum sales target to keep their spot. If they don't, the spot is released and becomes available to another seller.</p>
+          </div>
+        </div>
+        <div class="accordion__item reveal">
+          <button class="accordion__trigger" type="button" aria-expanded="false">
+            Is my supplier's contact information private?
+            <svg viewBox="0 0 24 24" class="icon icon--chevron"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion__panel">
+            <p>Yes. Supplier contact details are never shared directly. All negotiation and communication happens through Trendo.co's secure in-platform messaging.</p>
+          </div>
+        </div>
+        <div class="accordion__item reveal">
+          <button class="accordion__trigger" type="button" aria-expanded="false">
+            Can I cancel my subscription anytime?
+            <svg viewBox="0 0 24 24" class="icon icon--chevron"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion__panel">
+            <p>Yes. Seller and supplier plans are billed monthly with no long-term contract, so you can upgrade, downgrade or cancel whenever you need to.</p>
+          </div>
+        </div>
+        <div class="accordion__item reveal">
+          <button class="accordion__trigger" type="button" aria-expanded="false">
+            How do suppliers get verified?
+            <svg viewBox="0 0 24 24" class="icon icon--chevron"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion__panel">
+            <p>Every supplier goes through a review process before they can list products, confirming business legitimacy and product quality — so sellers can source with confidence.</p>
+          </div>
+        </div>
+        <div class="accordion__item reveal">
+          <button class="accordion__trigger" type="button" aria-expanded="false">
+            Where is Trendo.co currently available?
+            <svg viewBox="0 0 24 24" class="icon icon--chevron"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion__panel">
+            <p>Trendo.co is launching in the Medellín e-commerce ecosystem, with plans to expand across Colombia and later into Latin America.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FINAL CTA ============================== -->
+  <section class="final-cta">
+    <div class="final-cta__glow" aria-hidden="true"></div>
+    <div class="container final-cta__inner reveal">
+      <h2>Stop guessing. Start selling what's actually trending.</h2>
+      <p>Explore real-time market insights and connect with verified suppliers — free to start.</p>
+      <div class="final-cta__row">
+        <button class="btn btn--primary btn--lg" data-open-modal="signup" data-plan="Free Plan" data-role="seller">Start Free</button>
+        <button class="btn btn--outline-light btn--lg" data-open-modal="signup" data-plan="Enterprise — Custom" data-role="seller">Talk to Sales</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="footer__wordmark">Trend<span class="accent">o</span><span class="dim">.co</span></span>
+      <p>Trend First. Sell Smart.</p>
+      <div class="footer__social">
+        <a href="#" class="footer__social-link" data-stub="social" aria-label="Trendo.co on LinkedIn">
+          <svg viewBox="0 0 24 24" class="icon icon--sm"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="7.5" y1="10" x2="7.5" y2="17"/><circle cx="7.5" cy="6.7" r="1"/><line x1="12" y1="17" x2="12" y2="10"/><path d="M12 13c0-1.7 1.3-3 3-3s3 1.3 3 3v4"/></svg>
+        </a>
+        <a href="#" class="footer__social-link" data-stub="social" aria-label="Trendo.co on Instagram">
+          <svg viewBox="0 0 24 24" class="icon icon--sm"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+        </a>
+        <a href="#" class="footer__social-link" data-stub="social" aria-label="Trendo.co on X">
+          <svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M4 4l16 16M20 4 4 20"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h4>Platform</h4>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#platform">Platform</a>
+      <a href="#for-suppliers">For Suppliers</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Company</h4>
+      <a href="#" data-stub="page">About Us</a>
+      <a href="#" data-stub="page">Careers</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" data-stub="contact">Contact</a>
+    </div>
+
+    <div class="footer__col footer__col--newsletter">
+      <h4>Stay In The Loop</h4>
+      <p>Get monthly trend reports before anyone else.</p>
+      <form class="footer__newsletter" id="newsletterForm" novalidate>
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input type="email" id="newsletterEmail" name="email" placeholder="you@business.com" required>
+        <button type="submit" aria-label="Subscribe">
+          <svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+        </button>
+      </form>
+      <p class="footer__note" id="newsletterNote" hidden></p>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>&copy; <span id="footerYear"></span> Trendo.co. All rights reserved.</p>
+    <div class="footer__legal">
+      <a href="#" data-stub="legal">Privacy Policy</a>
+      <a href="#" data-stub="legal">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================== CHAT WIDGET ============================== -->
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-panel" id="chatPanel" hidden>
+    <div class="chat-panel__header">
+      <div>
+        <strong>Verified Supplier</strong>
+        <span>In-platform messaging · private &amp; secure</span>
+      </div>
+      <button class="chat-panel__close" id="chatClose" type="button" aria-label="Close chat">
+        <svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="chat-panel__body" id="chatBody">
+      <div class="chat-msg chat-msg--them">Hi! Thanks for your interest in the LED Ring Light. We currently have 2 regional spots open — happy to answer any questions.</div>
+      <div class="chat-msg chat-msg--me">Great — what's the minimum sales target to keep the spot?</div>
+      <div class="chat-msg chat-msg--them">15 units/month. Your Trendo.co dashboard will track this automatically.</div>
+    </div>
+    <form class="chat-panel__input" id="chatForm">
+      <label for="chatInput" class="sr-only">Type a message</label>
+      <input type="text" id="chatInput" placeholder="Type a message…" autocomplete="off">
+      <button type="submit" aria-label="Send message">
+        <svg viewBox="0 0 24 24" class="icon icon--sm"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <button class="chat-widget__toggle" id="chatToggle" type="button" aria-label="Open supplier chat">
+    <svg viewBox="0 0 24 24" class="icon icon--chat-open"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <svg viewBox="0 0 24 24" class="icon icon--chat-close"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+</div>
+
+<!-- ============================== BACK TO TOP ============================== -->
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" class="icon"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ============================== TOAST ============================== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================== SIGNUP / GET STARTED MODAL ============================== -->
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="signupModalTitle">
+    <button class="modal__close" id="modalClose" type="button" aria-label="Close dialog">
+      <svg viewBox="0 0 24 24" class="icon"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div class="modal__body" id="modalBodyDefault">
+      <span class="eyebrow" id="modalPlanTag">Free Plan</span>
+      <h3 id="signupModalTitle">Get Started with Trendo.co</h3>
+      <p class="modal__desc">Create your account to access verified suppliers, live trend data and your regional spot dashboard.</p>
+
+      <form id="signupForm" novalidate>
+        <div class="form-row">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" required placeholder="Jane Rivera">
+          <span class="form-error" id="err-fullName">Please enter your name.</span>
+        </div>
+        <div class="form-row">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" required placeholder="you@business.com">
+          <span class="form-error" id="err-email">Please enter a valid email.</span>
+        </div>
+        <div class="form-row">
+          <label for="company">Company / store name <span class="optional">(optional)</span></label>
+          <input type="text" id="company" name="company" placeholder="Rivera Trends">
+        </div>
+        <div class="form-row">
+          <span class="form-row__label">I am a</span>
+          <div class="radio-group" id="roleGroup">
+            <label class="radio-pill"><input type="radio" name="role" value="seller" checked><span>Dropshipper / Seller</span></label>
+            <label class="radio-pill"><input type="radio" name="role" value="supplier"><span>Supplier / Brand</span></label>
+            <label class="radio-pill"><input type="radio" name="role" value="other"><span>Other</span></label>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="message">Message <span class="optional">(optional)</span></label>
+          <textarea id="message" name="message" rows="3" placeholder="Tell us a bit about your business…"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">Create My Account</button>
+        <p class="modal__disclaimer">This is a static front-end prototype for a university project — no account is created and no data is stored or transmitted.</p>
+      </form>
+    </div>
+
+    <div class="modal__body modal__body--success" id="modalBodySuccess" hidden>
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h3>You're on the list!</h3>
+      <p id="successMessage">Thanks for signing up. This is a front-end prototype — in the live version, this would create your Trendo.co account instantly.</p>
+      <button class="btn btn--outline btn--full" id="modalDoneBtn" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== PRODUCT DETAIL MODAL ============================== -->
+<div class="modal-overlay" id="productModalOverlay" hidden>
+  <div class="modal modal--product" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <button class="modal__close" id="productModalClose" type="button" aria-label="Close dialog">
+      <svg viewBox="0 0 24 24" class="icon"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal__body" id="productModalBody">
+      <!-- Populated by script.js -->
+    </div>
+  </div>
+</div>
+
+<!-- ============================== LOGIN MODAL ============================== -->
+<div class="modal-overlay" id="loginModalOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <button class="modal__close" id="loginModalClose" type="button" aria-label="Close dialog">
+      <svg viewBox="0 0 24 24" class="icon"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal__body">
+      <span class="eyebrow">Welcome Back</span>
+      <h3 id="loginModalTitle">Log In to Trendo.co</h3>
+      <form id="loginForm" novalidate>
+        <div class="form-row">
+          <label for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" name="loginEmail" required placeholder="you@business.com">
+          <span class="form-error" id="err-loginEmail">Please enter a valid email.</span>
+        </div>
+        <div class="form-row">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="loginPassword" required placeholder="••••••••">
+          <span class="form-error" id="err-loginPassword">Please enter your password.</span>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Log In</button>
+        <p class="modal__disclaimer">Prototype only — account login isn't connected to a real backend in this static demo.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
